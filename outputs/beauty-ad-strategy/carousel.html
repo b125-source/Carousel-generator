@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carousel - Beauty Industry Advertising Strategy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    /* === BRAND OVERRIDE: Design System === */
+    :root {
+      --brand-primary:   #1A1A1A;
+      --brand-accent:    #C8102E;
+      --brand-surface:   #2A2A2A;
+      --brand-text:      #FFFFFF;
+      --brand-subtext:   #888888;
+      --font-main:       'Inter', sans-serif;
+      --font-display:    'Bebas Neue', sans-serif;
+    
+      /* Slide dimensions */
+      --slide-w:         1080px;
+      --slide-h:         1350px;
+      --aspect-ratio:    1080 / 1350; /* 4:5 portrait */
+    }
+    
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: var(--font-main);
+      overflow: hidden;
+    }
+    
+    .carousel-wrapper {
+      position: relative;
+      width: min(var(--slide-w), 100vw);
+      aspect-ratio: 1080 / 1350;
+      overflow: hidden;
+      border-radius: 0px; 
+      box-shadow: 0 24px 80px rgba(0,0,0,0.8);
+    }
+    
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+    }
+    
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 7% 8%;
+    }
+    
+    .slide-eyebrow {
+      font-family: var(--font-main);
+      font-size: clamp(11px, 1.1vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 20px;
+    }
+    
+    .slide-headline {
+      font-family: var(--font-display);
+      font-size: clamp(50px, 7vw, 90px);
+      font-weight: 400;
+      line-height: .9;
+      text-transform: uppercase;
+      color: var(--brand-text);
+      text-align: center;
+      max-width: 85%;
+    }
+    
+    .slide-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--brand-accent);
+      margin: 28px auto;
+      border-radius: 2px;
+    }
+    
+    .slide-body {
+      font-family: var(--font-main);
+      font-size: clamp(16px, 2vw, 24px);
+      line-height: 1.65;
+      color: var(--brand-subtext);
+      text-align: center;
+      max-width: 78%;
+    }
+    
+    .slide-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 36px;
+    }
+    
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 400;
+      color: var(--brand-accent);
+      line-height: 1;
+    }
+    
+    .stat-label {
+      font-size: clamp(12px, 1.4vw, 16px);
+      color: var(--brand-subtext);
+      margin-top: 8px;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    
+    .slide-counter {
+      position: absolute;
+      bottom: 68px;
+      right: 8%;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      color: var(--brand-subtext);
+    }
+    
+    .carousel-dots {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    
+    .dot.active {
+      background: var(--brand-accent);
+      transform: scale(1.4);
+    }
+    
+    .download-btn {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 20;
+      transition: all 0.2s ease;
+    }
+    
+    .download-btn:hover {
+      background: var(--brand-accent);
+      transform: scale(1.05);
+    }
+    
+    .download-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Progress bar */
+    .progress-bar-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255,255,255,0.2);
+      z-index: 10;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--brand-accent);
+      width: 20%; /* Will be updated via JS */
+      transition: width 0.3s;
+    }
+
+    /* Alternating layout pattern from design system: Light -> Dark -> Gradient -> Light -> Dark */
+    .slide:nth-child(1), .slide:nth-child(4) {
+      background: #F0EDE8;
+    }
+    .slide:nth-child(1) .slide-headline, .slide:nth-child(4) .slide-headline { color: #1A1A1A; }
+    .slide:nth-child(1) .slide-body, .slide:nth-child(4) .slide-body { color: #1A1A1A; }
+    .slide:nth-child(1) .stat-label, .slide:nth-child(4) .stat-label { color: #1A1A1A; }
+    .slide:nth-child(1)::before, .slide:nth-child(4)::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0; width: 4px; background: var(--brand-accent);
+    }
+    .slide:nth-child(1) .slide-counter, .slide:nth-child(4) .slide-counter { color: #888888; }
+    
+    .slide:nth-child(2), .slide:nth-child(5) {
+      background: #1A1A1A;
+    }
+    .slide:nth-child(2) .slide-headline, .slide:nth-child(5) .slide-headline { color: #FFFFFF; }
+    .slide:nth-child(2) .slide-body, .slide:nth-child(5) .slide-body { color: #888888; }
+
+    .slide:nth-child(3) {
+      background: linear-gradient(135deg, #8B0000 0%, #C8102E 50%, #E8304A 100%);
+    }
+    .slide:nth-child(3) .slide-eyebrow,
+    .slide:nth-child(3) .stat-number { color: #FFFFFF; }
+    .slide:nth-child(3) .slide-divider { background: #FFFFFF; }
+    .slide:nth-child(3) .slide-headline { color: #FFFFFF; }
+    .slide:nth-child(3) .slide-body, .slide:nth-child(3) .stat-label { color: rgba(255,255,255,0.8); }
+    .slide:nth-child(3) .slide-counter { color: rgba(255,255,255,0.6); }
+  </style>
+</head>
+<body>
+  <div class="carousel-wrapper">
+    <div class="carousel-track" id="carouselTrack">
+
+      <!-- SLIDE 1 -->
+      <div class="slide slide-1">
+        <div class="slide-eyebrow">THE PLAYBOOK</div>
+        <h2 class="slide-headline">How Premium Beauty Brands Win in the Attention Economy</h2>
+        <div class="slide-divider"></div>
+        <p class="slide-body">The beauty industry generates $600B globally — and 78% of purchasing decisions are now made on social platforms before a customer ever visits your website. Your advertising strategy must reflect that reality.</p>
+        <div class="slide-stat">
+          <span class="stat-number">$600B</span>
+          <span class="stat-label">Global Market</span>
+        </div>
+        <div class="slide-counter">01 / 05</div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="slide slide-2">
+        <div class="slide-eyebrow">INSIGHT 01</div>
+        <h2 class="slide-headline">Stop Selling Products. Start Selling Transformation.</h2>
+        <div class="slide-divider"></div>
+        <p class="slide-body">The brands dominating paid social aren't showcasing ingredients or SKUs. They're selling the feeling of becoming. Shift your ad creative from product-centric to outcome-centric and watch conversion rates climb by up to 3×.</p>
+        <div class="slide-stat">
+          <span class="stat-number">3×</span>
+          <span class="stat-label">Higher CVR</span>
+        </div>
+        <div class="slide-counter">02 / 05</div>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="slide slide-3">
+        <div class="slide-eyebrow">INSIGHT 02</div>
+        <h2 class="slide-headline">Dark Posts & Micro-Audiences Are Your Biggest Untapped Asset</h2>
+        <div class="slide-divider"></div>
+        <p class="slide-body">Most beauty brands spend 90% of their budget on awareness. The edge is in precision: build tight audience segments around purchase intent signals, skin concern searches, and competitor brand affinity — then deploy dark posts that never hit your feed.</p>
+        <div class="slide-stat">
+          <span class="stat-number">90%</span>
+          <span class="stat-label">Wasted Budget — Fixed</span>
+        </div>
+        <div class="slide-counter">03 / 05</div>
+      </div>
+
+      <!-- SLIDE 4 -->
+      <div class="slide slide-4">
+        <div class="slide-eyebrow">INSIGHT 03</div>
+        <h2 class="slide-headline">Sequenced Storytelling Outperforms Single-Ad Approaches by 47%</h2>
+        <div class="slide-divider"></div>
+        <p class="slide-body">Run audiences through a deliberate 3-phase creative sequence: Awareness → Consideration → Conversion. Each ad picks up exactly where the last left off. Retargeting is no longer a backup plan — it's the primary funnel architecture.</p>
+        <div class="slide-stat">
+          <span class="stat-number">+47%</span>
+          <span class="stat-label">ROAS Lift</span>
+        </div>
+        <div class="slide-counter">04 / 05</div>
+      </div>
+
+      <!-- SLIDE 5 -->
+      <div class="slide slide-5">
+        <div class="slide-eyebrow">YOUR NEXT MOVE</div>
+        <h2 class="slide-headline">Build a 90-Day Beauty Ad Ecosystem — Not Just a Campaign</h2>
+        <div class="slide-divider"></div>
+        <p class="slide-body">Week 1–2: Audit your current creative library and audience structure. Week 3–4: Launch sequenced test campaigns with 3 creative variants per phase. Week 5–12: Optimize to top performers, scale winners, and turn your ad account into a compounding revenue engine.</p>
+        <div class="slide-stat">
+          <span class="stat-number">90</span>
+          <span class="stat-label">Days to Momentum</span>
+        </div>
+        <div class="slide-counter">05 / 05</div>
+      </div>
+
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="carousel-dots" id="carouselDots"></div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <!-- Download Button -->
+    <button class="download-btn" id="downloadBtn" title="Download Slide as PNG">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const track = document.getElementById('carouselTrack');
+      const dotsContainer = document.getElementById('carouselDots');
+      const progressBar = document.getElementById('progressBar');
+      const slides = track.querySelectorAll('.slide');
+      const total = slides.length;
+      let current = 0;
+      let autoTimer;
+
+      // ── Build nav dots ──────────────────────────────────────────
+      slides.forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'dot' + (i === 0 ? ' active' : '');
+        d.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(d);
+      });
+
+      function getDots() { return dotsContainer.querySelectorAll('.dot'); }
+
+      function updateProgress(index) {
+        progressBar.style.width = ((index + 1) / total * 100) + '%';
+      }
+
+      // ── Core navigation ─────────────────────────────────────────
+      function goTo(index) {
+        slides[current].classList.remove('active-slide');
+        current = (index + total) % total;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        slides[current].classList.add('active-slide');
+        getDots().forEach((d, i) => d.classList.toggle('active', i === current));
+        updateProgress(current);
+        resetAuto();
+      }
+
+      function next() { goTo(current + 1); }
+      function prev() { goTo(current - 1); }
+
+      slides[0].classList.add('active-slide');
+      updateProgress(0);
+
+      // ── Auto-advance (5 seconds) ─────────────────────────────────
+      function resetAuto() {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(next, 5000);
+      }
+      resetAuto();
+
+      // ── Touch / swipe ────────────────────────────────────────────
+      let touchStartX = 0;
+      track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', e => {
+        const delta = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(delta) > 40) delta > 0 ? next() : prev();
+      });
+
+      // ── Keyboard ─────────────────────────────────────────────────
+      document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') next();
+        if (e.key === 'ArrowLeft')  prev();
+      });
+
+      // ── Mouse drag ───────────────────────────────────────────────
+      let mouseStartX = 0;
+      let isDragging = false;
+      track.addEventListener('mousedown', e => { mouseStartX = e.clientX; isDragging = true; });
+      track.addEventListener('mouseup', e => {
+        if (!isDragging) return;
+        isDragging = false;
+        const delta = mouseStartX - e.clientX;
+        if (Math.abs(delta) > 40) delta > 0 ? next() : prev();
+      });
+      track.addEventListener('mouseleave', () => { isDragging = false; });
+
+      // ── Download Slide as PNG ────────────────────────────────────
+      const downloadBtn = document.getElementById('downloadBtn');
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', () => {
+          const activeSlide = slides[current];
+          
+          html2canvas(activeSlide, {
+            scale: 2, // 2x resolution
+            useCORS: true,
+            backgroundColor: null
+          }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = `slide_${(current + 1).toString().padStart(2, '0')}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

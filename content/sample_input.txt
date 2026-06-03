@@ -1,0 +1,43 @@
+CAMPAIGN: Beauty Industry Advertising Strategy
+SLIDES: 5
+LAYOUT: text-only
+BRAND_TONE: Luxe, authoritative, aspirational
+---
+
+SLIDE 1
+Eyebrow: THE PLAYBOOK
+Headline: How Premium Beauty Brands Win in the Attention Economy
+Body: The beauty industry generates $600B globally — and 78% of purchasing decisions are now made on social platforms before a customer ever visits your website. Your advertising strategy must reflect that reality.
+Stat: $600B Global Market
+
+---
+
+SLIDE 2
+Eyebrow: INSIGHT 01
+Headline: Stop Selling Products. Start Selling Transformation.
+Body: The brands dominating paid social aren't showcasing ingredients or SKUs. They're selling the feeling of becoming. Shift your ad creative from product-centric to outcome-centric and watch conversion rates climb by up to 3×.
+Stat: 3× Higher CVR
+
+---
+
+SLIDE 3
+Eyebrow: INSIGHT 02
+Headline: Dark Posts & Micro-Audiences Are Your Biggest Untapped Asset
+Body: Most beauty brands spend 90% of their budget on awareness. The edge is in precision: build tight audience segments around purchase intent signals, skin concern searches, and competitor brand affinity — then deploy dark posts that never hit your feed.
+Stat: 90% Wasted Budget — Fixed
+
+---
+
+SLIDE 4
+Eyebrow: INSIGHT 03
+Headline: Sequenced Storytelling Outperforms Single-Ad Approaches by 47%
+Body: Run audiences through a deliberate 3-phase creative sequence: Awareness → Consideration → Conversion. Each ad picks up exactly where the last left off. Retargeting is no longer a backup plan — it's the primary funnel architecture.
+Stat: +47% ROAS Lift
+
+---
+
+SLIDE 5
+Eyebrow: YOUR NEXT MOVE
+Headline: Build a 90-Day Beauty Ad Ecosystem — Not Just a Campaign
+Body: Week 1–2: Audit your current creative library and audience structure. Week 3–4: Launch sequenced test campaigns with 3 creative variants per phase. Week 5–12: Optimize to top performers, scale winners, and turn your ad account into a compounding revenue engine.
+Stat: 90 Days to Momentum

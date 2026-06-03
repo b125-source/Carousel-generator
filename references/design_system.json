@@ -1,0 +1,126 @@
+{
+  "design_system": {
+    "color_palette": {
+      "primary_red": "#C8102E",
+      "dark_red": "#8B0000",
+      "light_red_accent": "#E8A0A0",
+      "cinema_black": "#1A1A1A",
+      "off_white": "#F0EDE8",
+      "pure_white": "#FFFFFF",
+      "muted_gray_text": "#888888",
+      "dark_card_bg": "#2A2A2A"
+    },
+    "gradients": {
+      "red_gradient": "linear-gradient(135deg, #8B0000 0%, #C8102E 50%, #E8304A 100%)",
+      "usage": "Full-bleed background on slides 1, 3, and 7"
+    },
+    "typography": {
+      "display_font": {
+        "family": "Bebas Neue",
+        "weight": "400 (Regular)",
+        "style": "Uppercase only",
+        "usage": "Hero headlines, large statement text",
+        "sizes": ["80px–120px on dark slides", "60px–100px on light slides"]
+      },
+      "body_font": {
+        "family": "Inter",
+        "weights": ["400 Regular", "600 SemiBold", "700 Bold"],
+        "usage": "Subheadings, body text, labels, captions"
+      },
+      "label_style": {
+        "font": "Inter",
+        "weight": "700",
+        "size": "11–12px",
+        "transform": "UPPERCASE",
+        "letter_spacing": "0.15em–0.2em",
+        "usage": "Section labels (e.g. 'THE OLD WAY', 'HOW IT WORKS')"
+      }
+    },
+    "slide_layouts": {
+      "light_slide": {
+        "background": "#F0EDE8",
+        "text_color": "#1A1A1A",
+        "accent": "#C8102E",
+        "left_border": "4px solid #C8102E"
+      },
+      "dark_slide": {
+        "background": "#1A1A1A",
+        "text_color": "#FFFFFF",
+        "accent": "#C8102E"
+      },
+      "gradient_slide": {
+        "background": "red radial/linear gradient",
+        "text_color": "#FFFFFF",
+        "accent": "rgba(255,255,255,0.3)"
+      },
+      "alternating_pattern": "Light → Dark → Gradient → Light → Dark → Light → Gradient"
+    },
+    "ui_components": {
+      "progress_bar": {
+        "position": "bottom of each slide",
+        "height": "2px",
+        "filled_color": "#C8102E",
+        "unfilled_color": "rgba(255,255,255,0.2) or rgba(0,0,0,0.15)",
+        "slide_counter": "bottom-right corner, small Inter font"
+      },
+      "list_items": {
+        "style_1": {
+          "icon": "Small red triangle (▲)",
+          "divider": "1px horizontal rule between items",
+          "label_weight": "Bold",
+          "description_weight": "Regular",
+          "description_color": "Muted gray"
+        },
+        "style_2": {
+          "number": "Large red numeral (01, 02, 03)",
+          "divider": "1px horizontal rule",
+          "label_weight": "Bold white",
+          "description_color": "Muted gray"
+        },
+        "style_3": {
+          "type": "Bordered box / card",
+          "border": "1px solid rgba(255,255,255,0.2)",
+          "text": "Strikethrough styling for crossed-out items",
+          "color": "Muted red-gray text"
+        }
+      },
+      "quote_block": {
+        "background": "rgba(200,16,46,0.1) on light slides",
+        "left_border": "3px solid #C8102E",
+        "font_style": "Italic",
+        "padding": "16px 20px"
+      },
+      "prompt_card": {
+        "background": "rgba(0,0,0,0.25) on gradient slides",
+        "border_radius": "12px",
+        "label": "Small uppercase tracking label above",
+        "font_style": "Italic body text"
+      },
+      "left_accent_bar": {
+        "width": "4px",
+        "color": "#C8102E",
+        "position": "absolute left edge of slide",
+        "usage": "Light slides only"
+      }
+    },
+    "spacing": {
+      "slide_padding": "40–48px on all sides",
+      "section_label_margin_bottom": "8px",
+      "headline_margin_bottom": "24–32px",
+      "list_item_gap": "separated by full-width 1px dividers",
+      "component_gap": "24–40px"
+    },
+    "aspect_ratio": "4:5 (portrait, Instagram carousel format)",
+    "border_radius": {
+      "cards": "8–12px",
+      "list_boxes": "6px"
+    },
+    "design_principles": [
+      "Bold typographic hierarchy — headline dominates 60–70% of slide height",
+      "High contrast between light and dark slides for swipe rhythm",
+      "Minimal decoration — red accent is the only color pop",
+      "Consistent bottom progress bar creates continuity",
+      "Section labels always precede the headline in red uppercase tracking"
+    ]
+  }
+}
